@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Dorotea Trbić">
+<link rel="stylesheet" href="style.css">
+
+<!-- fontovi-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&display=swap" rel="stylesheet">
+<head>
+<title>5k night run - AFTER 5K</title>
+</head>
+<body>
+
+  <header id="pocetna">
+	<h1>AFTER 5K</h1>
+	<h2>Trči za zdravlje, partijaj za dušu . . .</h2>
+	<hr class="header-linija">
+  </header>
+  
+   <main>
+    <!-- =========================================================
+     FLOATING HEADER
+========================================================= -->
+
+<div class="floating-header">
+    <a href="#pocetna">
+<img src="slike/logo.png"
+     class="logo-mobile"
+     alt="Ružica Parking">
+        <img
+            src="slike/logo.png"
+            class="floating-logo"
+            alt="Ružica Parking Airport">
+
+    </a>
+
+
+    <div class="humburger-menu">
+        <input
+            type="checkbox"
+            id="menu-toggle"
+            aria-label="Otvori izbornik">
+        <div
+            class="humburger-lines"
+            aria-hidden="true">
+
+            <span class="line line1"></span>
+            <span class="line line2"></span>
+            <span class="line line3"></span>
+        </div>
+        <nav
+            class="humburger-items"
+            aria-label="Mobilni izbornik">
+
+            <a href="index.html#pocetna"class="menu-active">
+                Početna
+            </a>
+
+             <a href="index.html#prijava"class="menu-active">
+                Prijava
+            </a>
+			
+			<a href="index.html#program"class="menu-active">
+                Program
+            </a>
+			
+			<a href="index.html#Kontakt"class="menu-active">
+                Kontakt
+            </a>
+			
+			<a href="index.html#sponzori"class="menu-active">
+                Sponzori
+            </a>
+			
+
+        </nav>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<div id="navbar">
+
+   
+	<a href="#pocetna"> Početna </a>
+	<a href="#prijava"> Prijava </a>
+	<a href="#program"> Program </a>
+	<a href="#kontakt"> Kontakt </a>
+	<a href="#sponzori">Sponzori</a>
+	
+</div>
+
+<div id ="pocetna">
+
+<p class ="podnaslovni">Spreman za najluđih 5 kilometara u gradu? Noć, Bundek, 3 kruga čiste energije i povratak u legendarne 2000-te!</p>
+
+</div>
+
+
+<div id="prijava" class="race-registration">
+
+    <div class="race-intro">
+   
+        <h2>PRIJAVI SE NA 5K!</h2>
+        <p>
+            Pet kilometara pod zvijezdama, dobra ekipa i nezaboravan
+            AFTER PARTY u stilu 2000-ih!
+        </p>
+    </div>
+
+    <div class="race-card-frame">
+        <div class="race-card">
+
+           
+
+            <h3>Rezerviraj svoje mjesto!</h3>
+            <p class="race-subtitle">
+                Ispuni podatke i postani dio najluđe noćne utrke!
+            </p>
+
+            <div class="race-info">
+                <div>
+                    <span class="race-info-icon">🏃</span>
+                    <strong>5 KM</strong>
+                    <small>3 kruga oko Bundeka</small>
+                </div>
+
+                <div>
+                    <span class="race-info-icon">🌙</span>
+                    <strong>NIGHT RUN</strong>
+                    <small>Noćna utrka</small>
+                </div>
+
+                <div>
+                    <span class="race-info-icon">🪩</span>
+                    <strong>2000s PARTY</strong>
+                    <small>After run zabava</small>
+                </div>
+            </div>
+
+            <form id="raceForm">
+
+                <div class="race-fields">
+
+                    <div class="race-field">
+                        <label for="raceName">Ime</label>
+                        <input
+                            type="text"
+                            id="raceName"
+                            name="ime"
+                            placeholder="Unesi svoje ime"
+                            autocomplete="given-name"
+                            required>
+                    </div>
+
+                    <div class="race-field">
+                        <label for="raceSurname">Prezime</label>
+                        <input
+                            type="text"
+                            id="raceSurname"
+                            name="prezime"
+                            placeholder="Unesi svoje prezime"
+                            autocomplete="family-name"
+                            required>
+                    </div>
+
+                    <div class="race-field">
+                        <label for="raceEmail">E-mail adresa</label>
+                        <input
+                            type="email"
+                            id="raceEmail"
+                            name="email"
+                            placeholder="ime@email.com"
+                            autocomplete="email"
+                            required>
+                    </div>
+
+                    <div class="race-field">
+                        <label for="racePhone">Broj mobitela</label>
+                        <input
+                            type="tel"
+                            id="racePhone"
+                            name="telefon"
+                            placeholder="+385 ..."
+                            autocomplete="tel"
+                            required>
+                    </div>
+
+                </div>
+
+                <div class="race-check">
+                    <input
+                        type="checkbox"
+                        id="raceRules"
+                        name="suglasnost"
+                        required>
+
+                    <label for="raceRules">
+                        Potvrđujem da sam upoznat/a s uvjetima sudjelovanja
+                        i prihvaćam pravila utrke.
+                    </label>
+                </div>
+
+                <button type="submit" class="race-submit">
+                    <span>PRIJAVI SE NA UTRKU</span>
+                    <span class="race-arrow">➜</span>
+                </button>
+
+                <p class="race-footer">
+                    5 KM • BUNDEK • DOBRA VIBRA • AFTER 5K
+                </p>
+
+                <p id="raceMessage" class="race-message"
+                   aria-live="polite"></p>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<div id="program">
+
+</div>
+
+<div id="kontakt">
+
+</div>
+
+<div id="sponzori">
+
+</div>
+
+
+  </main>
+  
+  
+  <!-- AFTER 5K FIRE FLY CURSOR -->
+<div class="firefly-cursor" id="fireflyCursor"></div>
+<div class="firefly-ring" id="fireflyRing"></div>
+<div id="fireflyTrail"></div>
+  <script>
+  
+  
+  <!-- Hamburger -->
+  document.addEventListener("DOMContentLoaded", function () {
+const menuToggle = document.getElementById("menu-toggle");
+const menuLinks = document.querySelectorAll(".humburger-items a");
+if (!menuToggle) return;
+menuLinks.forEach(function (link) { link.addEventListener("click", function () { menuToggle.checked = false; }); });
+document.addEventListener("click", function (event) {
+const menu = document.querySelector(".humburger-menu");
+if (menuToggle.checked && menu && !menu.contains(event.target)) menuToggle.checked = false;
+});
+document.addEventListener("keydown", function (event) { if (event.key === "Escape") menuToggle.checked = false; });
+});
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cursor = document.getElementById("fireflyCursor");
+    const ring = document.getElementById("fireflyRing");
+    const trail = document.getElementById("fireflyTrail");
+
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (!finePointer || reducedMotion) return;
+
+    document.documentElement.classList.add("firefly-active");
+
+    let lastTime = 0;
+    let lastX = 0;
+    let lastY = 0;
+
+    document.addEventListener("mousemove", function (e) {
+
+        const x = e.clientX;
+        const y = e.clientY;
+
+        cursor.style.left = x + "px";
+        cursor.style.top = y + "px";
+
+        ring.style.left = x + "px";
+        ring.style.top = y + "px";
+
+        const now = Date.now();
+        const distance = Math.hypot(x - lastX, y - lastY);
+
+        if (now - lastTime > 35 && distance > 12) {
+
+            const spark = document.createElement("span");
+
+            spark.className = "firefly-spark";
+
+            spark.style.left = x + "px";
+            spark.style.top = y + "px";
+
+            trail.appendChild(spark);
+
+            setTimeout(function () {
+                spark.remove();
+            }, 700);
+
+            lastTime = now;
+            lastX = x;
+            lastY = y;
+        }
+
+    });
+
+    document.addEventListener("mouseover", function (e) {
+
+        if (e.target.closest("a, button, input, label")) {
+            ring.classList.add("firefly-hover");
+        } else {
+            ring.classList.remove("firefly-hover");
+        }
+
+    });
+
+    document.addEventListener("mousedown", function () {
+        ring.classList.add("firefly-click");
+    });
+
+    document.addEventListener("mouseup", function () {
+        ring.classList.remove("firefly-click");
+    });
+
+});
+  </script>
+</body>
+</html>

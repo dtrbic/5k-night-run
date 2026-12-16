@@ -1,0 +1,874 @@
+body {
+  background-color: #00213f;
+ 
+}
+.scroll-animacija {
+    opacity: 0;
+    transform: translateY(50px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.scroll-animacija.prikazi {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+h1 {
+	margin-top:50px;
+	font-family:"DynaPuff", system-ui;
+	text-align:center; 
+	font-size:70px;
+
+/* Osigurava da gradijent prati točnu širinu teksta i ostaje centriran */
+  width: fit-content;
+  margin: 0 auto;
+
+  /* Rezervna boja za starije preglednike */
+  color: rgba(0, 255, 0, 1);
+
+  /* Gradijent s tvojim poretkom boja */
+  background: linear-gradient(
+    90deg, 
+    rgba(255, 255, 0, 1) 0%,    /* #ffff00ff - žuta */
+    rgba(0, 255, 0, 1) 33%,     /* #00ff00ff - zelena */
+    rgba(178, 48, 247, 1) 66%,  /* #b230f7ff - ljubičasta */
+    rgba(255, 42, 255, 1) 100%  /* #ff2affff - roza */
+  );
+
+  /* Izrezivanje pozadine u obliku teksta */
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+h2{
+	font-family:"DynaPuff", system-ui;
+	text-align:center; 
+	font-size:40px;
+	color:rgba(0, 255, 0, 1);
+}
+
+.header-linija {
+    border: none;
+    height: 1px; 
+    width: 100%; 
+    margin: 0 auto;
+    background:  rgba(0, 255, 0, 1);
+  }
+  
+.floating-header {
+    width: 100%;
+    height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2000;
+    pointer-events: none;
+}
+
+.floating-header a,
+.floating-header .humburger-menu {
+    pointer-events: auto;
+}
+
+.logo-link {
+    display: block;
+}
+
+.floating-logo {
+    width: 150px;
+    height: 150px;
+    display: block;
+    margin-bottom: 18px;
+	margin-top: 50px;
+}
+
+.logo-desktop {
+    display: block;
+}
+
+.logo-mobile {
+    display: none;
+}
+
+.humburger-menu {
+    position: relative;
+    width: 60px;
+    height: 55px;
+    z-index: 2000;
+}
+
+.humburger-lines {
+    width: 60px;
+    height: 55px;
+    position: absolute;
+    right: 25px;
+    top: -6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    z-index: 10;
+}
+
+.humburger-lines .line {
+    display: block;
+    height: 5px;
+    width: 35px;
+    border-radius: 20px;
+    background: #ffffff;
+    transition: 0.4s ease-in;
+}
+
+.humburger-menu input[type='checkbox'] {
+    width: 60px;
+    height: 55px;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 20;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.humburger-items {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 280px;
+    min-height: 100vh;
+    padding: 95px 25px 30px;
+    background: #06174d;
+    box-shadow: -8px 0 25px rgba(0, 0, 0, 0.25);
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.humburger-items a {
+    color: black;
+    text-decoration: none;
+    padding: 14px 15px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.humburger-items a:hover,
+.humburger-items a.menu-active {
+    background: rgba(0, 255, 0.14);
+}
+
+.humburger-menu input[type='checkbox']:checked ~ .humburger-items {
+    transform: translateX(0);
+}
+
+.humburger-menu input[type='checkbox']:checked ~ .humburger-lines .line1 {
+    position: absolute;
+    top: 25px;
+    transform: rotate(45deg);
+}
+
+.humburger-menu input[type='checkbox']:checked ~ .humburger-lines .line2 {
+    opacity: 0;
+}
+
+.humburger-menu input[type='checkbox']:checked ~ .humburger-lines .line3 {
+    position: absolute;
+    top: 25px;
+    transform: rotate(-45deg);
+}
+
+#navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000; 
+    display: flex;
+    justify-content: center;
+	font-family: "DynaPuff", system-ui;
+    align-items: center;
+    gap: 6px;
+    padding: 0 20px;
+    background-color: #06174d;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    
+   
+    margin-top: 0; 
+}
+
+
+#navbar a {
+    display: block;
+    color: #f2f2f2;
+    text-align: center;
+    padding: 20px 16px; 
+    text-decoration: none;
+    font-size: 20px;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+#navbar a:hover {
+    background-color: rgba(0, 255, 0, 0.7);
+    color: white;
+    transform: none;
+    border-radius: 0;
+}
+
+#navbar a.active {
+    background-color: #023166;
+    color: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    padding: 19px 20px;
+}
+
+
+/* =========================================
+   AFTER 5K - PRIJAVNICA
+========================================= */
+
+.race-registration {
+    width: 100%;
+    padding: 30px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    color: white;
+}
+
+/* NASLOV */
+
+.race-intro {
+    max-width: 700px;
+    text-align: center;
+}
+
+.race-tag {
+    display: inline-block;
+    font-family: "DynaPuff", system-ui;
+    font-size: 14px;
+    color: #ffff00;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.race-intro h2 {
+    font-family: "DynaPuff", system-ui;
+    font-size: clamp(32px, 5vw, 48px);
+    margin-bottom: 15px;
+    width: fit-content;
+	margin: 50px auto 0; /* Napomena: dolje objašnjeno */
+	color: rgba(0, 255, 0, 1); 
+}
+
+.race-intro p {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.8);
+}
+
+/* ANIMIRANI OBRUB */
+
+@property --race-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.race-card-frame {
+    width: min(620px, 100%);
+    padding: 2px;
+    border-radius: 25px;
+
+    background: conic-gradient(
+        from var(--race-angle),
+        #ffff00,
+        #00ff00,
+        #b230f7,
+        #ff2aff,
+        #ffff00
+    );
+
+    animation: raceBorder 7s linear infinite;
+
+    box-shadow:
+        0 0 20px rgba(0,255,0,0.10),
+        0 0 35px rgba(178,48,247,0.10);
+}
+
+@keyframes raceBorder {
+    to {
+        --race-angle: 360deg;
+    }
+}
+
+/* KARTICA */
+
+.race-card {
+    width: 100%;
+    padding: 25px 30px;
+    border-radius: 23px;
+
+    background: rgba(0, 24, 53, 0.94);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.08);
+
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    animation: raceAppear 0.8s ease both;
+}
+
+@keyframes raceAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* LOGO I NASLOV KARTICE */
+
+.race-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    font-family: "DynaPuff", system-ui;
+    font-size: 20px;
+    font-weight: bold;
+
+    background: linear-gradient(
+        90deg,
+        #ffff00,
+        #00ff00,
+        #b230f7,
+        #ff2aff
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.race-brand span {
+    font-size: 17px;
+}
+
+.race-card h3 {
+    font-family: "DynaPuff", system-ui;
+    font-size: 25px;
+    text-align: center;
+    color: white;
+    margin-top: 5px;
+}
+
+.race-subtitle {
+    text-align: center;
+    color: rgba(255,255,255,0.6);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+/* INFORMACIJE O UTRCI */
+
+.race-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 10px 0 20px;
+}
+
+.race-info > div {
+    background: rgba(255,255,255,0.045);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 13px;
+    padding: 13px 5px;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    transition: 0.3s ease;
+}
+
+.race-info > div:hover {
+    background: rgba(0,255,0,0.07);
+    border-color: rgba(0,255,0,0.5);
+    transform: translateY(-4px);
+}
+
+.race-info-icon {
+    font-size: 22px;
+}
+
+.race-info strong {
+    font-family: "DynaPuff", system-ui;
+    font-size: 12px;
+    color: #00ff00;
+}
+
+.race-info small {
+    font-size: 10px;
+    color: rgba(255,255,255,0.65);
+}
+
+/* POLJA */
+
+.race-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 19px 15px;
+}
+
+.race-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.race-field label {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    color: rgba(255,255,255,0.85);
+}
+
+.race-field input {
+    width: 100%;
+    height: 49px;
+    padding: 0 15px;
+
+    background: rgba(255,255,255,0.055);
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 11px;
+
+    color: white;
+    font-size: 14px;
+
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.race-field input::placeholder {
+    color: rgba(255,255,255,0.35);
+}
+
+.race-field input:hover {
+    border-color: rgba(0,255,0,0.4);
+}
+
+.race-field input:focus {
+    border-color: #00ff00;
+    background: rgba(0,255,0,0.045);
+    box-shadow: 0 0 0 3px rgba(0,255,0,0.08);
+}
+
+/* SUGLASNOST */
+
+.race-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 23px 0 8px;
+}
+
+.race-check input {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    accent-color: #00ff00;
+    cursor: pointer;
+}
+
+.race-check label {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.7);
+    cursor: pointer;
+}
+
+/* GUMB */
+
+.race-submit {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 20px;
+    margin-top: 8px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        100deg,
+        #dfff00,
+        #00e900,
+        #a52bdb,
+        #ed27e8
+    );
+
+    color: #001b30;
+    font-family: "DynaPuff", system-ui;
+    font-size: 15px;
+    font-weight: bold;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.race-submit:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 7px 25px rgba(0,255,0,0.2),
+        0 0 20px rgba(178,48,247,0.2);
+    filter: brightness(1.1);
+}
+
+.race-submit:active {
+    transform: scale(0.98);
+}
+
+.race-arrow {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.race-submit:hover .race-arrow {
+    transform: translateX(5px);
+}
+
+/* DONJI TEKST */
+
+.race-footer {
+    text-align: center;
+    font-family: "DynaPuff", system-ui;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 12px;
+}
+
+.race-message {
+    text-align: center;
+    font-size: 13px;
+    color: #00ff00;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .race-registration {
+        padding: 60px 15px;
+    }
+
+    .race-card {
+        padding: 28px 20px;
+    }
+
+    .race-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .race-info {
+        gap: 6px;
+    }
+
+    .race-info > div {
+        padding: 11px 3px;
+    }
+
+    .race-info strong {
+        font-size: 10px;
+    }
+
+    .race-info small {
+        font-size: 9px;
+    }
+
+    .race-card h3 {
+        font-size: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .race-card-frame,
+    .race-card {
+        animation: none;
+    }
+
+    .race-card-frame {
+        background: linear-gradient(
+            90deg,
+            #ffff00,
+            #00ff00,
+            #b230f7,
+            #ff2aff
+        );
+    }
+}
+
+
+/* =========================================
+   AFTER 5K - FIREFLY CURSOR
+========================================= */
+
+.firefly-cursor,
+.firefly-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 10000;
+    transform: translate(-50%, -50%);
+}
+
+.firefly-cursor {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+
+    background: #ffff00;
+
+    box-shadow:
+        0 0 7px #ffff00,
+        0 0 15px #00ff00,
+        0 0 25px rgba(178,48,247,0.8);
+}
+
+.firefly-ring {
+    width: 34px;
+    height: 34px;
+
+    border: 1.5px solid rgba(0,255,0,0.8);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 8px rgba(0,255,0,0.5),
+        0 0 15px rgba(178,48,247,0.25);
+
+    transition:
+        width 0.25s ease,
+        height 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+.firefly-ring.firefly-hover {
+    width: 48px;
+    height: 48px;
+
+    border-color: #ff2aff;
+
+    background: rgba(178,48,247,0.08);
+
+    box-shadow:
+        0 0 12px rgba(255,42,255,0.7),
+        0 0 25px rgba(0,255,0,0.3);
+}
+
+.firefly-ring.firefly-click {
+    width: 23px;
+    height: 23px;
+    background: rgba(255,255,0,0.2);
+}
+
+.firefly-spark {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+    pointer-events: none;
+
+    background: #00ff00;
+
+    box-shadow:
+        0 0 7px #00ff00,
+        0 0 13px #b230f7;
+
+    transform: translate(-50%, -50%);
+
+    animation: fireflyFade 0.7s ease-out forwards;
+}
+
+@keyframes fireflyFade {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -120%) scale(0.1);
+    }
+}
+
+/* Sakrij standardni miš samo kada je krijesnica aktivna */
+
+html.firefly-active,
+html.firefly-active * {
+    cursor: none !important;
+}
+
+/* Na mobitelima ostaje standardni dodir */
+
+@media (pointer: coarse),
+       (prefers-reduced-motion: reduce) {
+
+    .firefly-cursor,
+    .firefly-ring,
+    #fireflyTrail {
+        display: none !important;
+    }
+}
+
+
+/* =========================================
+   FIX - DIMENZIJE I PORAVNANJE PRIJAVNICE
+========================================= */
+
+/* Sprječava širenje elemenata izvan roditelja */
+
+.race-registration,
+.race-registration * {
+    box-sizing: border-box;
+}
+
+/* Vanjski šareni okvir */
+
+.race-card-frame {
+    width: 100%;
+    max-width: 620px;
+    min-width: 0;
+    padding: 2px;
+    margin: 0 auto;
+}
+
+/* Unutarnja kartica */
+
+.race-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 35px 30px;
+    overflow: hidden;
+}
+
+/* Forma */
+
+#raceForm {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* Polja - dva stupca jednake širine */
+
+.race-fields {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* Pojedinačno polje */
+
+.race-field {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Tekstualni inputi */
+
+.race-field input {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0 12px;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* Gumb */
+
+.race-submit {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Informacije o utrci */
+
+.race-info {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.race-info > div {
+    min-width: 0;
+}
+
+/* Mobilni prikaz */
+
+@media (max-width: 600px) {
+
+    .race-card-frame {
+        max-width: 100%;
+    }
+
+    .race-card {
+        padding: 25px 16px;
+    }
+
+    .race-fields {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .race-info {
+        gap: 5px;
+    }
+}
+
+.podnaslovni{
+	margin-top:50px;
+	font-family: "DynaPuff", system-ui;
+	font-size: 25px;
+	color:rgba(255,255,255,0.6);
+	text-align: center;
+	
+}
