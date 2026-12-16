@@ -161,6 +161,7 @@ h2{
     padding: 14px 15px;
     border-radius: 8px;
     font-size: 16px;
+	font-family:"DynaPuff", system-ui;
 }
 
 .humburger-items a:hover,
