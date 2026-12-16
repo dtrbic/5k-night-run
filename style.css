@@ -567,6 +567,22 @@ h2{
     transform: scale(1.03);
 }
 
+/* Prilagodba za mobitele (ekrani uži od 768px) */
+@media (max-width: 768px) {
+    .prijava {
+        display: block;       /* Omogućuje centriranje gumba */
+        width: 85%;           /* Širok gumb, lak za kliknuti prstom */
+        max-width: 320px;     /* Neće postati preširok na većim mobitelima */
+        margin: 0 auto 40px auto; /* Centrira gumb vodoravno i smanjuje donji razmak na 40px */
+        padding: 14px 16px;
+    }
+
+    .prijava a {
+        font-size: 18px;      /* Manja slova da tekst stane u jedan red */
+        text-align: center;
+    }
+}
+
 .race-submit {
     width: 100%;
     min-height: 52px;
