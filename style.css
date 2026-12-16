@@ -409,12 +409,21 @@ h2{
 	
 }
 
-.slika{
-	border-radius:20px;
-	align-items:center;
-	width:700px;
-	height: 450px;
-	
+.slika {
+    border-radius: 20px;
+    width: 700px;
+    height: 450px;
+    display: block;
+    margin: 0 auto; /* Centrira sliku */
+}
+
+/* Prilagodba za mobitele i tablete (ekrani uži od 768px) */
+@media (max-width: 768px) {
+    .slika {
+        width: 90%;          /* Zauzima 90% širine ekrana mobitela (ostavlja mali rub sa strane) */
+        height: auto;        /* Visina se automatski prilagođava da se slika ne izobliči */
+        border-radius: 15px; /* Malo manje zaobljeni rubovi za manji ekran */
+    }
 }
 .race-info > div {
     background: rgba(255,255,255,0.045);
