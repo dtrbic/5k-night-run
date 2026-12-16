@@ -568,19 +568,23 @@ h2{
     transform: scale(1.03);
 }
 
-/* Prilagodba za mobitele (ekrani uži od 768px) */
 @media (max-width: 768px) {
     .prijava {
-        display: block;       /* Omogućuje centriranje gumba */
-        width: 85%;           /* Širok gumb, lak za kliknuti prstom */
-        max-width: 320px;     /* Neće postati preširok na većim mobitelima */
-        margin: 0 auto 40px auto; /* Centrira gumb vodoravno i smanjuje donji razmak na 40px */
+        display: flex;              /* Pretvara gumb u flex kontejner */
+        justify-content: center;    /* Centrira tekst točno po sredini vodoravno */
+        align-items: center;        /* Centrira tekst točno po sredini okomito */
+        width: 85%;
+        max-width: 320px;
+        margin: 0 auto 40px auto;
         padding: 14px 16px;
     }
 
+    .prijava span,
     .prijava a {
-        font-size: 18px;      /* Manja slova da tekst stane u jedan red */
-        text-align: center;
+        width: 100%;                /* Rasteže tekst preko cijele širine gumba */
+        display: block;
+        text-align: center;         /* Centrira slova */
+        font-size: 18px;
     }
 }
 
